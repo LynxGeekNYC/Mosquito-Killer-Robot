@@ -158,8 +158,10 @@ void logKill() {
   DateTime now = rtc.now();
   logFile = SD.open("kills.log", FILE_WRITE);
   if (logFile) {
-    logFile.print("Kill at ");
+    logFile.print("[");
     logFile.print(now.timestamp());
+    logFile.print("] Kill at ");
+    logFile.print(distance);
     logFile.println(" cm.");
     logFile.close();
   } else {
